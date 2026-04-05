@@ -80,7 +80,7 @@ for lc in latent_sizes:
     n_params = sum(p.numel() for p in CAE(latent_channels=lc).parameters())
     print(f'  latent_channels={lc:4d} | latent values={total_latent_values:5d} | model params={n_params:,}')
 
-epochs  = 50
+epochs  = 200
 results = {}  # latent_channels -> {'train': [...], 'val': [...], 'model': model, 'test_mse': float}
 
 for lc in latent_sizes:
@@ -174,6 +174,6 @@ def visual_comparison():
     plt.savefig('checkpoints/latent_visual.png', dpi=150)
     plt.show()
 
-# compare_loss()
-# MSE()
-# visual_comparison()
+compare_loss()
+MSE()
+visual_comparison()

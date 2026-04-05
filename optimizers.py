@@ -85,7 +85,7 @@ optimizer_configs = [
     ('RMSprop',      optim.RMSprop,{'lr': 1e-3}),
 ]
 
-epochs  = 50
+epochs  = 200
 results = {}  # name -> {'train': [...], 'val': [...], 'model': model}
 
 for name, opt_class, opt_kwargs in optimizer_configs:
@@ -179,6 +179,6 @@ def visual_comparision():
     plt.savefig('checkpoints/optimizer_visual.png', dpi=150)
     plt.show()
 
-# compare_loss_curves()
-# visual_comparision()
-# MSE()
+compare_loss_curves()
+visual_comparision()
+MSE()

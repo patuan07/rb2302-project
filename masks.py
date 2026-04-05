@@ -113,7 +113,7 @@ mask_strategies = [
     ('Multiple small masks', lambda x: apply_multiple_masks(x, num_masks=4, mask_size=5)),
 ]
 
-epochs  = 50
+epochs  = 200
 results = {}
 
 for name, mask_fn in mask_strategies:
@@ -200,6 +200,6 @@ def visual_comparison():
     plt.savefig('checkpoints/mask_visual.png', dpi=150)
     plt.show()
 
-# loss_comparison()
-# MSE()
-# visual_comparison()
+loss_comparison()
+MSE()
+visual_comparison()

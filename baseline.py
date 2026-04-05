@@ -99,7 +99,7 @@ def validate_epoch(model, loader, criterion):
             total_loss += loss.item() * data.size(0)
     return total_loss / len(loader.dataset)
 
-epochs    = 50
+epochs    = 200
 optimizer = optim.Adam(model.parameters(), lr=1e-3)
 criterion = nn.MSELoss()
 
@@ -191,6 +191,6 @@ def MSE():
 
     print(f'Average MSE across full test set ({n_samples} images): {total_mse / n_samples:.6f}')
 
-#plot_training_loss()
-#evaluate()
-#MSE()
+plot_training_loss()
+evaluate()
+MSE()
