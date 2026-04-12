@@ -44,3 +44,8 @@ class CAE(nn.Module):
     def forward(self, x):
         z = self.encoder(x)
         return self.decoder(z)
+    
+model = CAE(latent_channels=128)
+total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+print(f"Total Trainable Parameters: {total_params:,}")
+
